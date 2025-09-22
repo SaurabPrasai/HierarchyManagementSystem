@@ -10,3 +10,4 @@ MultiLevelErp/obj/
 TestResults/
 *.trx
 .idea
+*.DotSettings.user
