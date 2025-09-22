@@ -1,0 +1,60 @@
+﻿@using MultiLevelErp.Areas.CompanyManagement.ViewModels.Company
+@model UpdateCompanyViewModel;
+
+
+
+<div class="container-fluid">
+    <a href="@Url.Action("Index", "Company")" class="btn btn-primary">
+        <i class="fas fa-arrow-left me-2"></i> Back
+    </a>
+</div>
+
+<div class="container-fluid mt-4">
+    <!-- Form Card with Shadow and Rounded Corners - Matches Table Style -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Update Company</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" asp-action="Update" asp-controller="Company">
+                <input type="type" asp-for="Id" hidden value="@Model.Id" />
+                <div class="d-flex flex-column align-items-center justify-content-center">
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Name"
+                               value="@Model.Name"
+                               placeholder="Enter company name" />
+                        <span asp-validation-for="Name" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <select class="form-select" asp-for="CompanyGroupId" asp-items="Model.CompanyGroupOptions" >
+                            <option value="">-- Select Company Group --</option>
+                        </select>
+                        <span asp-validation-for="CompanyGroupId" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Location"
+                               value="@Model.Location"
+                               placeholder="Enter company location" />
+                        <span asp-validation-for="Location" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle me-2"></i> Update Company
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+   }

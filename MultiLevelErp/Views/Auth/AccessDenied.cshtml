@@ -1,0 +1,178 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+    ViewData["HideSidebar"] = true;
+	Layout = null;
+}
+
+
+<div class="access-denied-container">
+    <div class="lock-container">
+        <div class="lock">
+            <div class="lock-top"></div>
+            <div class="lock-body">
+                <div class="keyhole"></div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <h1 class="title">Access Denied</h1>
+        <p class="message">Sorry, you don't have permission to access this page.</p>
+        <p class="description">Please contact your administrator if you believe this is an error.</p>
+        <a href="/" class="home-button">Return Home</a>
+    </div>
+</div>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .access-denied-container {
+        text-align: center;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        padding: 4rem 3rem;
+        max-width: 600px;
+        width: 90%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .access-denied-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(90deg, #FF416C 0%, #FF4B2B 100%);
+    }
+
+    .lock-container {
+        margin-bottom: 2rem;
+    }
+
+    .lock {
+        position: relative;
+        width: 100px;
+        margin: 0 auto;
+    }
+
+    .lock-top {
+        width: 60px;
+        height: 45px;
+        border-radius: 35px 35px 0 0;
+        border: 8px solid #e74c3c;
+        border-bottom: none;
+        position: relative;
+        left: 10px;
+        margin: 0 auto;
+        animation: lockTop 3s ease-in-out infinite;
+    }
+
+    .lock-body {
+        width: 80px;
+        height: 65px;
+        background: #e74c3c;
+        border-radius: 10px;
+        margin: 0 auto;
+        position: relative;
+        animation: lockBody 3s ease-in-out infinite;
+    }
+
+    .keyhole {
+        width: 20px;
+        height: 20px;
+        background: #fff;
+        border-radius: 50%;
+        position: absolute;
+        top: 25px;
+        left: 30px;
+    }
+
+    .keyhole::after {
+        content: '';
+        width: 8px;
+        height: 14px;
+        background: #fff;
+        position: absolute;
+        left: 6px;
+        bottom: -8px;
+    }
+
+    .title {
+        color: #333;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .message {
+        color: #555;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .description {
+        color: #777;
+        margin-bottom: 2rem;
+    }
+
+    .home-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(90deg, #FF416C 0%, #FF4B2B 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+    }
+
+    .home-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 75, 43, 0.6);
+    }
+
+    @@keyframes lockTop {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @@keyframes lockBody {
+        0%, 100% {
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2);
+        }
+        50% {
+            box-shadow: 0 12px 30px rgba(231, 76, 60, 0.4);
+            transform: scale(1.03);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .access-denied-container {
+            padding: 3rem 1.5rem;
+        }
+
+        .title {
+            font-size: 2rem;
+        }
+
+        .message {
+            font-size: 1rem;
+        }
+    }
+</style>

@@ -1,0 +1,12 @@
+.vs
+Properties
+appsettings.Development.json
+appsettings.json
+MultiLevelErp/bin/
+MultiLevelErp/obj/
+**/bin/
+**/obj/
+
+TestResults/
+*.trx
+.idea

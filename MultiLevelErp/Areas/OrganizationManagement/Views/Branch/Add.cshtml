@@ -1,0 +1,56 @@
+﻿@using MultiLevelErp.Areas.CompanyManagement.ViewModels.Branch
+@model CreateBranchViewModel;
+
+
+<div class="container-fluid">
+    <a href="@Url.Action("Index", "Branch")" class="btn btn-primary">
+        <i class="fas fa-arrow-left me-2"></i> Back
+    </a>
+</div>
+
+<div class="container-fluid mt-4">
+    <!-- Form Card with Shadow and Rounded Corners - Matches Table Style -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add Branch</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" asp-action="Add" asp-controller="Branch">
+                <div class="d-flex flex-column align-items-center justify-content-center">
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Name"
+                               placeholder="Enter Branch name" />
+                        <span asp-validation-for="Name" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <select class="form-select" asp-for="CompanyId" asp-items="Model.CompanyOptions">
+                            <option value="">-- Select Company  --</option>
+                        </select>
+                        <span asp-validation-for="CompanyId" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Location"
+                               placeholder="Enter Branch location" />
+                        <span asp-validation-for="Location" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle me-2"></i> Add Branch
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+   }

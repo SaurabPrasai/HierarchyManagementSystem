@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["HideSidebar"] = true;
+}
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white py-4">
+                    <h1 class="text-center mb-0">Welcome to Dashboard</h1>
+                </div>
+                <div class="card-body p-5">
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-4">
+                        <a asp-area="OrganizationManagement" asp-controller="CompanyGroup" 
+                           class="btn btn-outline-primary btn-lg py-3 px-4 fw-bold text-decoration-none shadow-sm">
+                            Organization Management
+                        </a>
+                        <a asp-controller="Admin" asp-action="UserDashboard" 
+                           class="btn btn-outline-primary btn-lg py-3 px-4 fw-bold text-decoration-none shadow-sm">
+                            User and Roles Management
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+﻿@using MultiLevelErp.Areas.UserManagement.ViewModels;
+@model UserUpdateViewModel;
+
+<div class="container-fluid">
+    <a href="@Url.Action("Index", "User")" class="btn btn-primary">
+        <i class="fas fa-arrow-left me-2"></i> Back
+    </a>
+</div>
+
+<div class="container-fluid mt-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Add User</h4>
+    </div>
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="POST" asp-action="Update" asp-controller="User">
+                <input type="hidden"  asp-for="Id" value="@Model.Id" />
+                <div class="d-flex flex-column align-items-center justify-content-center">
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Name"
+                               value="@Model.Name"
+                               placeholder="Enter user name" />
+
+                        <span asp-validation-for="Name" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Email"
+                               value="@Model.Email"
+                               placeholder="Enter user email" />
+                        <span asp-validation-for="Email" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="password"
+                               class="form-control"
+                               asp-for="Password"
+                               value="@Model.Password"
+                               placeholder="Enter password" />
+
+                    
+                        <span asp-validation-for="Password" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="password"
+                               class="form-control"
+                               value="@Model.ConfirmPassword"
+                               asp-for="ConfirmPassword"
+                               placeholder="Confirm new password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger m-2"></span>
+                    </div>
+
+
+                    <div class="mb-3 w-100">
+                        <select class="form-select" asp-for="RoleId" asp-items="Model.RoleList">
+                            <option value="">-- Select user roles --</option>
+                        </select>
+                        <span asp-validation-for="RoleId" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <input type="text"
+                               class="form-control"
+                               asp-for="Address"
+                               value="@Model.Address"
+                               placeholder="Enter user address" />
+                        <span asp-validation-for="Address" class="text-danger m-2"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle me-2"></i> Update User
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

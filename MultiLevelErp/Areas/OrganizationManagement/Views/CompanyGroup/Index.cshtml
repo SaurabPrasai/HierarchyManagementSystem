@@ -1,0 +1,88 @@
+﻿@using MultiLevelErp.Areas.CompanyManagement.ViewModels.CompanyGroup
+@model List<CompanyGroupListViewModel>
+
+
+
+
+<!-- Card Wrapper -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <h1 class="h3 mb-0 text-primary fw-bold">Company Groups</h1>
+        <a href="@Url.Action("Add", "CompanyGroup")" class="btn btn-primary">
+            <i class="fas fa-plus-circle me-2"></i> Add Company Group
+        </a>
+    </div>
+
+  <div class="container mt-5">
+
+        <!-- Header Section with Shadow and Rounded Corners -->
+  <div class="card shadow mb-4">
+
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th scope="col" class="text-center">SN</th>
+                        <th scope="col">Name</th>
+                        <th scope="col" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        int SN = 1;
+                        @foreach (var group in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold align-middle">@SN</td>
+                                <td class="fw-bold align-middle">@group.Name</td>
+                                <td class="text-center align-middle">
+                                            <a href="@Url.Action("Update", "CompanyGroup",new {Id=group.Id})" class="btn btn-primary btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                    <a href="javascript:void(0)"
+                                       onclick="confirmDelete('@Url.Action("Remove", "CompanyGroup", new { id = group.Id })','@group.Name')"
+                                       class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            SN++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center">No company groups found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+	</div>
+
+
+<script>
+    function confirmDelete(deleteUrl, companyGroupName) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: `You won't be able to recover ${companyGroupName} after deletion!`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = deleteUrl;
+            }
+        });
+    }
+</script>
+
+</div>

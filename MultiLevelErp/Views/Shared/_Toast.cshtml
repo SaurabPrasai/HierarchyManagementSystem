@@ -1,0 +1,22 @@
+﻿
+<script>
+
+
+    @if (TempData["ToastMessage"]!=null)
+    {
+        var toastMessage = TempData["ToastMessage"];
+        var toastType =TempData["ToastType"] ?? "info";
+	
+        <text>
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+                icon: '@toastType',
+                title: '@toastMessage'
+            });
+        </text>
+    }
+</script>

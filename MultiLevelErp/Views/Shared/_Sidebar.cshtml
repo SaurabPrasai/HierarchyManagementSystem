@@ -1,0 +1,154 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white min-vh-100" style="width: 300px; background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%); box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1); position: fixed; top: 0; left: 0; z-index: 1000;">
+    <!-- Logo and Brand Name -->
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <span class="fs-4 fw-bold">Dashboard</span>
+    </a>
+    <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.2);">
+
+    <!-- Navigation Links -->
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item mb-2">
+            <a asp-area="OrganizationManagement" asp-controller="CompanyGroup" asp-action="Index" class="nav-link text-white @(currentController == "CompanyGroup" ? "active" : "") sidebar-link" aria-current="page">
+                <i class="fas fa-building me-3"></i>
+                Company Groups
+            </a>
+        </li>
+        <li class="mb-2">
+            <a asp-area="OrganizationManagement" asp-controller="Company" asp-action="Index" class="nav-link text-white sidebar-link @(currentController == "Company" ? "active" : "")">
+                <i class="fas fa-briefcase me-3"></i>
+                Companies
+            </a>
+        </li>
+        <li class="mb-2">
+            <a asp-area="OrganizationManagement" asp-controller="Branch" asp-action="Index" class="nav-link text-white sidebar-link @(currentController == "Branch" ? "active" : "")">
+                <i class="fas fa-code-branch me-3"></i>
+                Branches
+            </a>
+        </li>
+        <li class="mb-2">
+            <a asp-area="UserManagement" asp-controller="Role" asp-action="Index" class="nav-link text-white sidebar-link @(currentController == "Role" ? "active" : "")">
+                <i class="fas fa-shield-alt me-3"></i>
+                Roles
+            </a>
+        </li>
+        <li class="mb-2">
+            <a asp-area="UserManagement" asp-controller="User" asp-action="Index" class="nav-link text-white sidebar-link @(currentController == "User" ? "active" : "")">
+                <i class="fas fa-user me-3"></i>
+                Users
+            </a>
+        </li>
+    </ul>
+
+    <!-- Logout Button -->
+    <div class="mt-auto pb-3">
+        <form asp-area="" asp-controller="Auth" asp-action="Logout" method="post">
+            <button type="submit" class="logout-btn">
+                <i class="fas fa-sign-out-alt me-2"></i>
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <!-- Footer / Copyright Section -->
+    <div class="pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.2) !important;">
+        <div class="text-center text-white-50 small">
+            © @DateTime.Now.Year Your Company
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Sidebar custom styles */
+    .sidebar-link {
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        padding: 10px 15px;
+        background-color: transparent;
+    }
+
+        .sidebar-link:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+        }
+
+        .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            border-left: 4px solid #ffffff;
+        }
+
+        .sidebar-link i {
+            opacity: 0.9;
+            width: 20px;
+            text-align: center;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-link:hover i,
+        .sidebar-link.active i {
+            opacity: 1;
+        }
+
+        /* Smooth transitions */
+        .sidebar-link, .sidebar-link i {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+    /* Logout button styles */
+    .logout-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.12);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-align: center;
+        border-left: 4px solid transparent;
+    }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+        }
+
+        .logout-btn i {
+            width: 20px;
+            idiot: center;
+        }
+
+    /* Ensure content doesn't overlap with fixed sidebar */
+    .content-wrapper {
+        width: calc(100% - 300px);
+        margin-left: 300px;
+        overflow-x: auto;
+    }
+
+    /* Responsive design for smaller screens */
+    @@media (max-width: 768px) {
+        .content-wrapper
+
+    {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .d-flex.flex-column {
+        width: 250px; /* Smaller sidebar width for mobile */
+    }
+
+    }
+</style>
